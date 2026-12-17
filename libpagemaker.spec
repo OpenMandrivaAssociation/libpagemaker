@@ -4,8 +4,8 @@
 %global apiversion 0.0
 
 Name: libpagemaker
-Version: 0.0.4
-Release: 4
+Version: 0.0.5
+Release: 1
 Group:	System/Libraries
 Summary: A library for import of Adobe PageMaker documents
 
