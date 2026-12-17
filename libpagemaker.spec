@@ -15,7 +15,6 @@ Source0: http://dev-www.libreoffice.org/src/%{name}/%{name}-%{version}.tar.xz
 
 BuildRequires:	autoconf
 BuildRequires:	automake
-BuildRequires:	libtool-base
 BuildRequires:	slibtool
 BuildRequires:	make
 BuildRequires: boost-devel
@@ -63,11 +62,9 @@ Currently supported: SVG, raw.
 %setup -q
 
 %build
+# slibtool writes slibtool.cfg, not a GNU libtool script. %%configure
+# already passes --disable-rpath.
 %configure --disable-silent-rules --disable-werror
-sed -i \
-    -e 's|^hardcode_libdir_flag_spec=.*|hardcode_libdir_flag_spec=""|g' \
-    -e 's|^runpath_var=LD_RUN_PATH|runpath_var=DIE_RPATH_DIE|g' \
-    libtool
 %make
 
 export LD_LIBRARY_PATH=`pwd`/src/lib/.libs${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
